@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yemmak Aluminium - Premium Aluminium Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/logo" href="logo.png">
+    <style>
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+        .modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .logo{
+            width: 35px;
+            margin: 10px;
+            border-radius: 15px;
+        }
+        .gallery-item {
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+        /* New styles for service detail modal */
+        .service-modal-content {
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .service-feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        .service-feature i {
+            color: #2563eb;
+            margin-right: 10px;
+            margin-top: 4px;
+        }
+        .service-benefit {
+            padding: 12px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #2563eb;
+        }
+        .service-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .before-after-slider {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        .before-after-slider img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .slider-handle {
+            position: absolute;
+            width: 4px;
+            height: 100%;
+            background: white;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            cursor: ew-resize;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        .slider-handle:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border: 4px solid #3b82f6;
+        }
+        .before-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        /* Gallery Modal Styles */
+        .gallery-modal-content {
+            max-width: 1000px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .gallery-modal-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .gallery-modal-item:hover {
+            transform: scale(1.03);
+        }
+        .gallery-modal-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .gallery-modal-item p {
+            padding: 15px;
+            text-align: center;
+            background: white;
+            margin: 0;
+        }
+        
+        /* Footer alignment fixes */
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .footer-content {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+        
+        .footer-services {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2rem;
+        }
+        
+        @media (min-width: 1024px) {
+            .footer-services {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center">
+                        <img src="logo.png" alt="" class="logo">
+                        <span class="font-bold text-xl text-blue-600">Yemmak Aluminium</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#services" class="text-gray-700 hover:text-blue-600 transition">Services</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 transition">About Us</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 transition">Contact</a>
+                    <a href="#gallery" class="text-gray-700 hover:text-blue-600 transition">Gallery</a>
+                    <button id="bookNowBtn" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition">
+                        Book a Service
+                    </button>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobileMenuBtn" class="text-gray-700 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white pb-4 px-4">
+            <a href="#services" class="block py-2 text-gray-700 hover:text-blue-600 transition">Services</a>
+            <a href="#about" class="block py-2 text-gray-700 hover:text-blue-600 transition">About Us</a>
+            <a href="#contact" class="block py-2 text-gray-700 hover:text-blue-600 transition">Contact</a>
+            <a href="#gallery" class="block py-2 text-gray-700 hover:text-blue-600 transition">Gallery</a>
+            <button id="mobileBookBtn" class="w-full bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition mt-2">
+                Book a Service
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white py-20 md:py-32">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">Premium Aluminium Solutions</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">Transform your spaces with our high-quality aluminium products - from elegant balcony glass to durable sliding windows and more.</p>
+            <button id="heroBookBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-md text-lg transition">
+                Book a Service
+            </button>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Our Services</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300 p-6">
+                    <div class="text-blue-600 mb-4">
+                        <img src="Balcony.jpg" alt="Balcony Glass" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Balcony Glass</h3>
+                    <p class="text-gray-600 mb-4">Enhance your balcony with our premium glass solutions that provide safety, elegance, and unobstructed views.</p>
+                    <button class="text-blue-600 font-medium hover:text-blue-700 transition learn-more-btn" data-service="balcony">
+                        Learn More →
+                    </button>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300 p-6">
+                    <div class="text-blue-600 mb-4">
+                        <img src="Casement.jpg" alt="Casement Windows" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Casement Windows</h3>
+                    <p class="text-gray-600 mb-4">Durable and energy-efficient casement windows that provide excellent ventilation and security for your home.</p>
+                    <button class="text-blue-600 font-medium hover:text-blue-700 transition learn-more-btn" data-service="casement">
+                        Learn More →
+                    </button>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300 p-6">
+                    <div class="text-blue-600 mb-4">
+                        <img src="Sliding door.jpg" alt="Sliding Doors" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Sliding Doors</h3>
+                    <p class="text-gray-600 mb-4">Smooth-operating sliding doors that maximize space and bring natural light into your living areas.</p>
+                    <button class="text-blue-600 font-medium hover:text-blue-700 transition learn-more-btn" data-service="sliding">
+                        Learn More →
+                    </button>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300 p-6">
+                    <div class="text-blue-600 mb-4">
+                        <img src="Step glass.jpg" alt="Step Glass" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Step Glass</h3>
+                    <p class="text-gray-600 mb-4">Modern and safe step glass solutions that add a contemporary touch to your staircases.</p>
+                    <button class="text-blue-600 font-medium hover:text-blue-700 transition learn-more-btn" data-service="step">
+                        Learn More →
+                    </button>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300 p-6">
+                    <div class="text-blue-600 mb-4">
+                        <img src="Frames.jpg" alt="Custom Frames" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Custom Frames</h3>
+                    <p class="text-gray-600 mb-4">Tailored aluminium frames designed to meet your specific requirements and architectural style.</p>
+                    <button class="text-blue-600 font-medium hover:text-blue-700 transition learn-more-btn" data-service="frames">
+                        Learn More →
+                    </button>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300 p-6">
+                    <div class="text-blue-600 mb-4">
+                        <img src="Full installation.jpg" alt="Full Installations" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Full Installations</h3>
+                    <p class="text-gray-600 mb-4">Complete aluminium installation services from measurement to final fitting by our expert team.</p>
+                    <button class="text-blue-600 font-medium hover:text-blue-700 transition learn-more-btn" data-service="installations">
+                        Learn More →
+                    </button>
+                </div>
+
+                <!-- service 7 -->
+                <div class="service-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300 p-6">
+                    <div class="text-blue-600 mb-4">
+                        <img src="Wall partition.jpg" alt="Wall Partitions" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Wall Partitions</h3>
+                    <p class="text-gray-600 mb-4">At Yemmak Aluminium Limited, our Wall Partition solutions are designed to transform spaces with elegance, functionality, and modern appeal.</p>
+                    <button class="text-blue-600 font-medium hover:text-blue-700 transition learn-more-btn" data-service="partitions">
+                        Learn More →
+                    </button>
+                </div>
+
+                <!-- Service 8  -->
+                <div class="service-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300 p-6">
+                    <div class="text-blue-600 mb-4">
+                        <img src="Shower cubicle.jpg" alt="Toilet Shower Cubicle" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Toilet Shower Cubicle</h3>
+                    <p class="text-gray-600 mb-4">At Yemmak Aluminium Limited, we specialize in the design, fabrication, and installation of modern toilet shower cubicle systems.</p>
+                    <button class="text-blue-600 font-medium hover:text-blue-700 transition learn-more-btn" data-service="shower">
+                        Learn More →
+                    </button>
+                </div>
+
+                <!-- Service 9  -->
+                <div class="service-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300 p-6">
+                    <div class="text-blue-600 mb-4">
+                        <img src="Flameless.jpg" alt="Flameless window with clouding" class="w-full h-48 object-cover rounded-md">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Flameless window with clouding</h3>
+                    <p class="text-gray-600 mb-4">At Yemmak Aluminium Limited, our Frameless Windows with Clouding are crafted to bring a perfect blend of luxury, privacy, and modern design.</p>
+                    <button class="text-blue-600 font-medium hover:text-blue-700 transition learn-more-btn" data-service="frameless">
+                        Learn More →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Detail Modal -->
+    <div id="serviceModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 modal">
+        <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full mx-4 service-modal-content">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold text-gray-800" id="serviceModalTitle">Service Title</h3>
+                    <button id="closeServiceModalBtn" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="flex flex-col md:flex-row gap-6 mb-6">
+                    <div class="md:w-1/2">
+                        <img id="serviceModalImage" src="" alt="" class="service-image">
+                    </div>
+                    <div class="md:w-1/2">
+                        <p id="serviceModalDescription" class="text-gray-600 mb-4"></p>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-blue-800 mb-2">Key Features:</h4>
+                            <ul id="serviceModalFeatures" class="text-blue-700">
+                                <!-- Features will be added dynamically -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg mb-6">
+                    <h4 class="font-semibold text-gray-800 mb-2">Benefits:</h4>
+                    <ul id="serviceModalBenefits" class="text-gray-700">
+                        <!-- Benefits will be added dynamically -->
+                    </ul>
+                </div>
+                <div class="text-center">
+                    <button class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition book-service-btn">
+                        Book This Service
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <img src="https://images.unsplash.com/photo-1606744837616-56c9a5c6a6eb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" 
+                         alt="Aluminium Work" class="rounded-lg shadow-lg w-full">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">About Yemmak Aluminium</h2>
+                    <p class="text-gray-600 mb-4">
+                        With over 15 years of experience in the industry, Yemmak Aluminium has established itself as a leader in providing high-quality aluminium solutions for residential and commercial properties.
+                    </p>
+                    <p class="text-gray-600 mb-4">
+                        Our team of skilled professionals is dedicated to delivering exceptional craftsmanship, using only premium materials and the latest techniques to ensure durability and aesthetic appeal.
+                    </p>
+                    <p class="text-gray-600 mb-6">
+                        We take pride in our attention to detail, customer-focused approach, and commitment to delivering projects on time and within budget.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span class="text-gray-700">Quality Materials</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span class="text-gray-700">Expert Craftsmanship</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span class="text-gray-700">Timely Delivery</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span class="text-gray-700">Competitive Pricing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Our Projects Gallery</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">Browse through our completed projects to see the quality craftsmanship and attention to detail we bring to every installation.</p>
+            
+            <!-- Gallery Filter -->
+            <div class="flex flex-wrap justify-center mb-8 gap-2">
+                <button class="filter-btn px-4 py-2 bg-blue-600 text-white rounded-md transition" data-filter="all">All Projects</button>
+                <button class="filter-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-blue-600 hover:text-white transition" data-filter="balcony">Balcony Glass</button>
+                <button class="filter-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-blue-600 hover:text-white transition" data-filter="windows">Windows</button>
+                <button class="filter-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-blue-600 hover:text-white transition" data-filter="doors">Doors</button>
+                <button class="filter-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-blue-600 hover:text-white transition" data-filter="step">Step Glass</button>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg shadow-md cursor-pointer" data-category="balcony">
+                    <img src="Lbalcony.jpg"
+                         alt="Modern balcony glass installation" class="w-full h-64 object-cover transition duration-300 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                        <div class="text-center text-white">
+                            <h3 class="font-bold text-lg mb-2">Luxury Apartment Balcony</h3>
+                            <p class="text-sm">Frameless glass balcony installation in Victoria Island</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg shadow-md cursor-pointer" data-category="windows">
+                    <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Modern aluminium windows" class="w-full h-64 object-cover transition duration-300 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                        <div class="text-center text-white">
+                            <h3 class="font-bold text-lg mb-2">Casement Windows</h3>
+                            <p class="text-sm">Energy-efficient windows for a residential home in Lekki</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg shadow-md cursor-pointer" data-category="doors">
+                    <img src="https://images.unsplash.com/photo-1595877244574-e90ce41ce089?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" 
+                         alt="Sliding glass doors" class="w-full h-64 object-cover transition duration-300 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                        <div class="text-center text-white">
+                            <h3 class="font-bold text-lg mb-2">Sliding Patio Doors</h3>
+                            <p class="text-sm">Smooth sliding doors for a contemporary home</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg shadow-md cursor-pointer" data-category="step">
+                    <img src="Staircase.jpg" 
+                         alt="Glass staircase steps" class="w-full h-64 object-cover transition duration-300 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                        <div class="text-center text-white">
+                            <h3 class="font-bold text-lg mb-2">Modern Step Glass</h3>
+                            <p class="text-sm">Tempered glass steps for an elegant staircase</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg shadow-md cursor-pointer" data-category="balcony">
+                    <img src="raling.jpg" 
+                         alt="Balcony glass railing" class="w-full h-64 object-cover transition duration-300 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                        <div class="text-center text-white">
+                            <h3 class="font-bold text-lg mb-2">Panoramic Balcony</h3>
+                            <p class="text-sm">Framed glass balcony with panoramic views</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg shadow-md cursor-pointer" data-category="windows">
+                    <img src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Office windows installation" class="w-full h-64 object-cover transition duration-300 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                        <div class="text-center text-white">
+                            <h3 class="font-bold text-lg mb-2">Office Windows</h3>
+                            <p class="text-sm">Commercial window installation for corporate office</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button id="viewMoreBtn" class="bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700 transition">
+                    View More Projects
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before/After Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Transformations</h2>
+            <div class="before-after-slider rounded-xl overflow-hidden shadow-lg">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="After renovation">
+                <div class="before-image">
+                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Before renovation">
+                </div>
+                <div class="slider-handle"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">What Our Clients Say</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"Yemmak installed balcony glass for my apartment and the results were stunning. Professional team and excellent finish."</p>
+                    <div class="flex items-center">
+                        <div class="bg-blue-100 text-blue-600 rounded-full w-10 h-10 flex items-center justify-center mr-3">
+                            <span class="font-semibold">JD</span>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-800">John D.</h4>
+                            <p class="text-sm text-gray-500">Lekki, Lagos</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"The sliding windows they installed have transformed our living room. Great service from start to finish."</p>
+                    <div class="flex items-center">
+                        <div class="bg-blue-100 text-blue-600 rounded-full w-10 h-10 flex items-center justify-center mr-3">
+                            <span class="font-semibold">AS</span>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-800">Amina S.</h4>
+                            <p class="text-sm text-gray-500">Victoria Island</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"Professional and reliable. They completed our office aluminium works ahead of schedule with excellent quality."</p>
+                    <div class="flex items-center">
+                        <div class="bg-blue-100 text-blue-600 rounded-full w-10 h-10 flex items-center justify-center mr-3">
+                            <span class="font-semibold">TO</span>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-800">Tunde O.</h4>
+                            <p class="text-sm text-gray-500">Ikeja, Lagos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Contact Us</h2>
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="md:w-1/2">
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-semibold mb-4 text-gray-800">Get in Touch</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-blue-600 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Address</h4>
+                                    <p class="text-gray-600">Block 222, Mile 2 estate, Amuwo Odofin Lagos, Nigeria</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-phone-alt text-blue-600 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Phone</h4>
+                                    <p class="text-gray-600">+234 803 890 4717</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-envelope text-blue-600 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Email</h4>
+                                    <p class="text-gray-600">yemmakaluminium@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-clock text-blue-600 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Working Hours</h4>
+                                    <p class="text-gray-600">Monday - Friday: 8:00 AM - 6:00 PM</p>
+                                    <p class="text-gray-600">Saturday: 9:00 AM - 9:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm mt-6">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.366292491831!2d3.379254574915294!3d6.472959223777214!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8d7c33b4f5a5%3A0x4a3e9d8b9f8e1b7d!2sMile%202%20Estate%2C%20Lagos!5e0!3m2!1sen!2sng!4v1689081235833!5m2!1sen!2sng" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-semibold mb-4 text-gray-800">Send Us a Message</h3>
+                        <form id="contactForm">
+                            <div class="mb-4">
+                                <label for="contactName" class="block text-gray-700 mb-2">Name</label>
+                                <input type="text" id="contactName" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="mb-4">
+                                <label for="contactEmail" class="block text-gray-700 mb-2">Email</label>
+                                <input type="email" id="contactEmail" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="mb-4">
+                                <label for="contactSubject" class="block text-gray-700 mb-2">Subject</label>
+                                <input type="text" id="contactSubject" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="mb-4">
+                                <label for="contactMessage" class="block text-gray-700 mb-2">Message</label>
+                                <textarea id="contactMessage" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition w-full">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="footer-content">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-building text-blue-400 text-2xl mr-2"></i>
+                        <span class="font-bold text-xl">Yemmak Aluminium</span>
+                    </div>
+                    <p class="text-gray-400 max-w-xs">Premium aluminium solutions for residential and commercial properties across Nigeria.</p>
+                </div>
+                <div class="footer-services">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">Services</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Balcony Glass</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Casement Windows</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Sliding Doors</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Step Glass</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">Company</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#about" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                            <li><a href="#services" class="text-gray-400 hover:text-white transition">Services</a></li>
+                            <li><a href="#contact" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">Connect</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-white transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 Yemmak Aluminium. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/2348038904717?text=Hello%20Yemmak%20Aluminium,%20I'd%20like%20to%20book%20a%20service.%20My%20name%20is%20___" 
+       class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 modal">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold text-gray-800">Book a Service</h3>
+                    <button id="closeModalBtn" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="bookingForm">
+                    <div class="mb-4">
+                        <label for="name" class="block text-gray-700 mb-2">Full Name*</label>
+                        <input type="text" id="name" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="block text-gray-700 mb-2">Email*</label>
+                        <input type="email" id="email" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label for="phone" class="block text-gray-700 mb-2">Phone Number*</label>
+                        <input type="tel" id="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label for="serviceType" class="block text-gray-700 mb-2">Service Type*</label>
+                        <select id="serviceType" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select a service</option>
+                            <option value="Balcony Glass">Balcony Glass</option>
+                            <option value="Casement Window">Casement Window</option>
+                            <option value="Sliding Door">Sliding Door</option>
+                            <option value="Step Glass">Step Glass</option>
+                            <option value="Custom Frames">Custom Frames</option>
+                            <option value="Full Installation">Full Installation</option>
+                            <option value="Wall Partitions">Wall Partitions</option>
+                            <option value="Toilet Shower Cubicle">Toilet Shower Cubicle</option>
+                            <option value="Frameless Window with Clouding">Frameless Window with Clouding</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label for="dimensions" class="block text-gray-700 mb-2">Dimensions (m²)</label>
+                        <input type="text" id="dimensions" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label for="message" class="block text-gray-700 mb-2">Additional Details</label>
+                        <textarea id="message" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition">
+                        Submit Booking Request
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Modal -->
+    <div id="galleryModal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 modal">
+        <div class="bg-white rounded-lg shadow-xl gallery-modal-content">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold text-gray-800">Our Projects Gallery</h3>
+                    <button id="closeGalleryModalBtn" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="gallery-grid">
+                    <!-- Additional gallery items will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Service details data
+        const serviceDetails = {
+            balcony: {
+                title: "Balcony Glass",
+                image: "Balcony.jpg",
+                description: "Our premium balcony glass solutions combine safety, elegance, and functionality. Using tempered or laminated glass, we create beautiful barriers that protect without obstructing your view. Perfect for high-rise apartments and homes with scenic views.",
+                features: [
+                    "High-quality tempered safety glass",
+                    "Stainless steel hardware",
+                    "Custom design to fit any balcony",
+                    "Weather-resistant finishing",
+                    "Easy maintenance and cleaning",
+                    "Multiple framing options available"
+                ],
+                benefits: [
+                    "Unobstructed panoramic views",
+                    "Enhanced safety for children and pets",
+                    "Increased property value",
+                    "Weather protection while maintaining airflow",
+                    "Modern aesthetic appeal",
+                    "Durable and long-lasting construction"
+                ]
+            },
+            casement: {
+                title: "Casement Windows",
+                image: "Casement.jpg",
+                description: "Our casement windows are engineered for superior performance, offering excellent ventilation, security, and energy efficiency. They open outward with a crank mechanism, providing optimal airflow control and easy operation.",
+                features: [
+                    "Multi-point locking system for enhanced security",
+                    "Double weather stripping for energy efficiency",
+                    "Durable aluminium frames with powder coating",
+                    "Optional insect screens",
+                    "Custom sizes and configurations",
+                    "Easy-clean hinge system"
+                ],
+                benefits: [
+                    "Excellent ventilation control",
+                    "Superior energy efficiency reduces utility costs",
+                    "Enhanced security features",
+                    "Easy operation and maintenance",
+                    "Space-saving design as windows open outward",
+                    "Improved noise reduction"
+                ]
+            },
+            sliding: {
+                title: "Sliding Doors",
+                image: "Sliding door.jpg",
+                description: "Our sliding doors offer seamless transitions between indoor and outdoor spaces. Engineered for smooth operation and durability, they maximize natural light while providing excellent thermal and acoustic insulation.",
+                features: [
+                    "Heavy-duty rollers for smooth operation",
+                    "Double or triple glazing options",
+                    "Secure multi-point locking system",
+                    "Thermal break technology",
+                    "Customizable frame finishes",
+                    "Optional integrated blinds"
+                ],
+                benefits: [
+                    "Space-efficient design (no swinging door space needed)",
+                    "Maximizes natural light entry",
+                    "Creates seamless indoor-outdoor connection",
+                    "Excellent thermal and sound insulation",
+                    "Enhanced security features",
+                    "Easy access to outdoor areas"
+                ]
+            },
+            step: {
+                title: "Step Glass",
+                image: "Step glass.jpg",
+                description: "Transform your staircase with our elegant step glass solutions. Combining safety with modern aesthetics, our step glass installations add a touch of sophistication to any home or commercial space.",
+                features: [
+                    "Tempered glass for maximum safety",
+                    "Non-slip surface treatment",
+                    "Stainless steel or aluminium supports",
+                    "Custom sizes and thicknesses",
+                    "Easy to clean and maintain",
+                    "LED lighting integration options"
+                ],
+                benefits: [
+                    "Modern, minimalist aesthetic",
+                    "Enhanced natural light flow",
+                    "Space-saving design",
+                    "Durable and long-lasting",
+                    "Easy to clean and maintain",
+                    "Increases property value"
+                ]
+            },
+            frames: {
+                title: "Custom Frames",
+                image: "Frames.jpg",
+                description: "Our custom aluminium frames are tailored to your specific requirements and architectural style. Whether for windows, doors, or special applications, we create precision frames that perfectly fit your space.",
+                features: [
+                    "Precision measurements for perfect fit",
+                    "Wide range of finishes and colors",
+                    "Thermal break technology",
+                    "Weather-resistant construction",
+                    "Custom profiles and designs",
+                    "Quick turnaround times"
+                ],
+                benefits: [
+                    "Perfect fit for any opening",
+                    "Enhanced energy efficiency",
+                    "Wide design options",
+                    "Long-lasting durability",
+                    "Improved property aesthetics",
+                    "Increased property value"
+                ]
+            },
+            installations: {
+                title: "Full Installations",
+                image: "Full installation.jpg",
+                description: "Our end-to-end installation service handles everything from initial measurement to final fitting. Our expert team ensures a seamless process and perfect results for your aluminium projects.",
+                features: [
+                    "Professional site assessment",
+                    "Precise measurement service",
+                    "Expert installation team",
+                    "Quality assurance checks",
+                    "Clean-up after completion",
+                    "Post-installation support"
+                ],
+                benefits: [
+                    "Hassle-free experience",
+                    "Professional results guaranteed",
+                    "Time and cost efficiency",
+                    "Single point of responsibility",
+                    "Warranty on workmanship",
+                    "Ongoing maintenance support"
+                ]
+            },
+            partitions: {
+                title: "Wall Partitions",
+                image: "Wall partition.jpg",
+                description: "Our aluminium wall partitions are designed to transform spaces with elegance, functionality, and modern appeal. Perfect for offices, homes, and commercial spaces needing division without sacrificing light.",
+                features: [
+                    "Modular design for flexibility",
+                    "Sound insulation options",
+                    "Glass and panel combinations",
+                    "Easy reconfiguration",
+                    "Integrated door options",
+                    "Fire-rated options available"
+                ],
+                benefits: [
+                    "Space optimization",
+                    "Maintains natural light flow",
+                    "Modern aesthetic appeal",
+                    "Quick installation",
+                    "Durable and long-lasting",
+                    "Customizable to specific needs"
+                ]
+            },
+            shower: {
+                title: "Toilet Shower Cubicle",
+                image: "Shower cubicle.jpg",
+                description: "We specialize in the design, fabrication, and installation of modern toilet shower cubicle systems that combine durability, hygiene, and aesthetics for residential and commercial bathrooms.",
+                features: [
+                    "Waterproof construction",
+                    "Tempered safety glass",
+                    "Anti-bacterial coatings",
+                    "Sliding or pivot door options",
+                    "Custom sizes and layouts",
+                    "Easy-clean surfaces"
+                ],
+                benefits: [
+                    "Enhanced bathroom aesthetics",
+                    "Superior water containment",
+                    "Easy maintenance and cleaning",
+                    "Space-efficient designs",
+                    "Durable and long-lasting",
+                    "Improved property value"
+                ]
+            },
+            frameless: {
+                title: "Frameless Window with Clouding",
+                image: "Flameless.jpg",
+                description: "Our frameless windows with clouding technology offer the perfect blend of luxury, privacy, and modern design. These innovative windows provide clear views when desired and privacy at the touch of a button.",
+                features: [
+                    "Smart glass technology",
+                    "Remote control operation",
+                    "Energy-efficient insulation",
+                    "UV protection",
+                    "Custom sizes and shapes",
+                    "Multiple transparency levels"
+                ],
+                benefits: [
+                    "Instant privacy control",
+                    "Modern, sophisticated appearance",
+                    "Energy savings",
+                    "UV protection for interiors",
+                    "Space-saving design",
+                    "High-tech appeal"
+                ]
+            }
+        };
+
+        // Additional gallery items data
+        const additionalGalleryItems = [
+            {
+                image: "Office partition.jpg",
+                title: "Office Partition",
+                category: "partitions",
+                description: "Modern glass partitions for corporate offices in Lagos"
+            },
+            {
+                image: "Mordern Balcony.jpg",
+                title: "Modern Balcony",
+                category: "balcony",
+                description: "Frameless glass balcony with stainless steel fittings"
+            },
+            {
+                image: "Luxury villa.jpg",
+                title: "Luxury Villa Windows",
+                category: "windows",
+                description: "Custom windows for a luxury villa in Banana Island"
+            },
+            {
+                image: "Sliding-glass-door.jpg",
+                title: "Sliding Glass Doors",
+                category: "doors",
+                description: "Elegant sliding doors for a contemporary home"
+            },
+            {
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto:format&fit=crop&w=1470&q=80",
+                title: "Modern Office Windows",
+                category: "windows",
+                description: "Energy-efficient windows for commercial buildings"
+            },
+            {
+                image: "Custom-frame.jpg",
+                title: "Custom Frames",
+                category: "frames",
+                description: "Custom aluminium frames for unique architectural designs"
+            }
+        ];
+
+        // Service Modal functionality
+        const serviceModal = document.getElementById('serviceModal');
+        const learnMoreBtns = document.querySelectorAll('.learn-more-btn');
+        const closeServiceModalBtn = document.getElementById('closeServiceModalBtn');
+        const bookServiceBtn = document.querySelector('.book-service-btn');
+
+        learnMoreBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const serviceType = btn.getAttribute('data-service');
+                const service = serviceDetails[serviceType];
+                
+                if (service) {
+                    document.getElementById('serviceModalTitle').textContent = service.title;
+                    document.getElementById('serviceModalImage').src = service.image;
+                    document.getElementById('serviceModalDescription').textContent = service.description;
+                    
+                    // Populate features
+                    const featuresList = document.getElementById('serviceModalFeatures');
+                    featuresList.innerHTML = '';
+                    service.features.forEach(feature => {
+                        const li = document.createElement('li');
+                        li.className = 'service-feature';
+                        li.innerHTML = `<i class="fas fa-check-circle"></i> ${feature}`;
+                        featuresList.appendChild(li);
+                    });
+                    
+                    // Populate benefits
+                    const benefitsList = document.getElementById('serviceModalBenefits');
+                    benefitsList.innerHTML = '';
+                    service.benefits.forEach(benefit => {
+                        const li = document.createElement('li');
+                        li.className = 'service-benefit';
+                        li.textContent = benefit;
+                        benefitsList.appendChild(li);
+                    });
+                    
+                    // Set up booking button
+                    bookServiceBtn.setAttribute('data-service', serviceType);
+                    
+                    // Show modal
+                    serviceModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        closeServiceModalBtn.addEventListener('click', () => {
+            serviceModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        bookServiceBtn.addEventListener('click', () => {
+            const serviceType = bookServiceBtn.getAttribute('data-service');
+            const service = serviceDetails[serviceType];
+            
+            // Close service modal
+            serviceModal.classList.remove('active');
+            
+            // Open booking modal and pre-fill service type
+            document.getElementById('serviceType').value = service.title;
+            bookingModal.classList.add('active');
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === serviceModal) {
+                serviceModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            if (e.target === galleryModal) {
+                galleryModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Booking modal functionality
+        const bookNowBtns = [
+            document.getElementById('bookNowBtn'),
+            document.getElementById('mobileBookBtn'),
+            document.getElementById('heroBookBtn')
+        ];
+        
+        const bookingModal = document.getElementById('bookingModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        
+        bookNowBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                bookingModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        closeModalBtn.addEventListener('click', () => {
+            bookingModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Gallery Modal functionality
+        const galleryModal = document.getElementById('galleryModal');
+        const viewMoreBtn = document.getElementById('viewMoreBtn');
+        const closeGalleryModalBtn = document.getElementById('closeGalleryModalBtn');
+        
+        viewMoreBtn.addEventListener('click', () => {
+            // Populate the gallery modal with additional items
+            const galleryGrid = document.querySelector('.gallery-grid');
+            galleryGrid.innerHTML = '';
+            
+            additionalGalleryItems.forEach(item => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-modal-item';
+                galleryItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}">
+                    <p><strong>${item.title}</strong><br>${item.description}</p>
+                `;
+                galleryGrid.appendChild(galleryItem);
+            });
+            
+            galleryModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeGalleryModalBtn.addEventListener('click', () => {
+            galleryModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Before/After Slider
+        document.addEventListener('DOMContentLoaded', function() {
+            const slider = document.querySelector('.before-after-slider');
+            if (slider) {
+                const handle = slider.querySelector('.slider-handle');
+                const beforeImage = slider.querySelector('.before-image');
+                let isDragging = false;
+
+                function moveSlider(e) {
+                    if (!isDragging) return;
+                    
+                    let x = e.pageX;
+                    if (e.type === 'touchmove') {
+                        x = e.touches[0].pageX;
+                    }
+                    
+                    const sliderRect = slider.getBoundingClientRect();
+                    let pos = (x - sliderRect.left) / sliderRect.width;
+                    
+                    if (pos < 0) pos = 0;
+                    if (pos > 1) pos = 1;
+                    
+                    beforeImage.style.width = `${pos * 100}%`;
+                    handle.style.left = `${pos * 100}%`;
+                }
+
+                handle.addEventListener('mousedown', () => { isDragging = true; });
+                slider.addEventListener('mousemove', moveSlider);
+                document.addEventListener('mouseup', () => { isDragging = false; });
+
+                handle.addEventListener('touchstart', () => { isDragging = true; });
+                slider.addEventListener('touchmove', moveSlider);
+                document.addEventListener('touchend', () => { isDragging = false; });
+            }
+        });
+
+        // Gallery Filter Functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button
+                filterBtns.forEach(b => b.classList.remove('bg-blue-600', 'text-white'));
+                filterBtns.forEach(b => b.classList.add('bg-gray-200', 'text-gray-700'));
+                btn.classList.remove('bg-gray-200', 'text-gray-700');
+                btn.classList.add('bg-blue-600', 'text-white');
+                
+                // Filter items
+                const filter = btn.getAttribute('data-filter');
+                
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // WhatsApp redirect function
+        function redirectToWhatsApp(formData) {
+            const phoneNumber = '2348038904717'; // Your WhatsApp number
+            
+            // Format the message
+            const message = `Hello Yemmak Aluminium,%0A%0A
+I would like to book a service with the following details:%0A%0A
+*Name:* ${formData.name}%0A
+*Email:* ${formData.email}%0A
+*Phone:* ${formData.phone}%0A
+*Service Type:* ${formData.serviceType}%0A
+*Dimensions:* ${formData.dimensions || 'Not specified'}%0A
+*Additional Details:* ${formData.message || 'None'}%0A%0A
+Please contact me to proceed with this booking.`;
+            
+            // Create WhatsApp URL
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+            
+            // Open WhatsApp in a new tab
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Booking form submission
+        const bookingForm = document.getElementById('bookingForm');
+        
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                serviceType: document.getElementById('serviceType').value,
+                dimensions: document.getElementById('dimensions').value,
+                message: document.getElementById('message').value
+            };
+            
+            // Redirect to WhatsApp
+            redirectToWhatsApp(formData);
+            
+            // Close the modal
+            bookingModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Reset form
+            bookingForm.reset();
+        });
+
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            // Here you would typically send the contact form data
+            // For demo purposes, we'll just log it and show an alert
+            console.log({ name, email, subject, message });
+            alert('Thank you for your message! We will get back to you soon.');
+            
+            // Reset form
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
